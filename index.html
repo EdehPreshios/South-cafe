@@ -15,6 +15,7 @@
       --text-main: #1C1C1E;       /* Deep espresso black matching logo text */
       --text-muted: #524E4A;      /* Dark beige-gray for secondary text/Arabic */
       --border-color: #C2BBB0;    /* Border line tone */
+      --addon-bg: #D8D1C7;        /* Subtle contrast for add-ons box */
     }
 
     * {
@@ -139,6 +140,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      flex: 1;
     }
 
     .item-en {
@@ -154,12 +156,102 @@
       text-align: right;
     }
 
+    .item-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .item-sub-ar {
+      font-size: 11px;
+      color: var(--text-muted);
+      direction: rtl;
+      text-align: right;
+    }
+
+    /* Nested sub-items for toppings / alternatives */
+    .sub-options {
+      background-color: var(--addon-bg);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      margin-bottom: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .sub-option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px dotted #B5AEA5;
+    }
+
+    .sub-option-row:last-child {
+      border-bottom: none;
+    }
+
+    .sub-option-names {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .sub-option-en {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .sub-option-ar {
+      font-size: 11px;
+      color: var(--text-muted);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .sub-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
     .price {
       font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
       margin-left: 12px;
+    }
+
+    .item-block {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .item-block:last-child {
+      border-bottom: none;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge-note {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      background-color: var(--text-main);
+      color: var(--card-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.3px;
     }
 
     footer {
@@ -374,12 +466,39 @@
         <span class="price">2.100 KD</span>
       </div>
 
-      <div class="item">
-        <div class="item-names">
-          <span class="item-en">Hot Chocolate / Iced Chocolate</span>
-          <span class="item-ar">هوت شوكليت / آيس شوكليت</span>
+      <!-- Updated Hot / Iced Chocolate with Toppings -->
+      <div class="item-block">
+        <div class="item-header">
+          <div class="item-names">
+            <span class="item-en">Hot Chocolate / Iced Chocolate</span>
+            <span class="item-ar">هوت شوكليت / آيس شوكليت</span>
+          </div>
+          <span class="price">1.850 KD</span>
         </div>
-        <span class="price">1.850 KD</span>
+
+        <div class="sub-options">
+          <div class="sub-option-row">
+            <div class="sub-option-names">
+              <span class="sub-option-en">+ Marshmallow</span>
+              <span class="sub-option-ar">إضافة مارشميلو</span>
+            </div>
+            <span class="sub-price">2.000 KD (+0.150)</span>
+          </div>
+          <div class="sub-option-row">
+            <div class="sub-option-names">
+              <span class="sub-option-en">+ Whipped Cream</span>
+              <span class="sub-option-ar">إضافة كريمة مخفوقة</span>
+            </div>
+            <span class="sub-price">2.100 KD (+0.250)</span>
+          </div>
+          <div class="sub-option-row">
+            <div class="sub-option-names">
+              <span class="sub-option-en">+ Marshmallow &amp; Whipped Cream</span>
+              <span class="sub-option-ar">إضافة مارشميلو وكريمة مخفوقة</span>
+            </div>
+            <span class="sub-price">2.250 KD (+0.400)</span>
+          </div>
+        </div>
       </div>
 
       <div class="item">
@@ -407,10 +526,34 @@
       </div>
     </div>
 
+    <!-- Toppings & Add-Ons (for Iced Drinks & Chocolate) -->
+    <div class="section">
+      <div class="section-title">
+        <span>ADD-ONS &amp; TOPPINGS</span>
+        <span class="ar">الإضافات والتزيين</span>
+      </div>
+
+      <div class="item">
+        <div class="item-names">
+          <span class="item-en">Whipped Cream Topping <span class="badge-note">Iced Drinks</span></span>
+          <span class="item-ar">إضافة كريمة مخفوقة (للمشروبات الباردة)</span>
+        </div>
+        <span class="price">+0.250 KD</span>
+      </div>
+
+      <div class="item">
+        <div class="item-names">
+          <span class="item-en">Marshmallow Topping <span class="badge-note">Chocolate</span></span>
+          <span class="item-ar">إضافة مارشميلو (للهوت / آيس شوكليت)</span>
+        </div>
+        <span class="price">+0.150 KD</span>
+      </div>
+    </div>
+
     <!-- Sweets & Bakery -->
     <div class="section">
       <div class="section-title">
-        <span>SWEETS & BAKERY</span>
+        <span>SWEETS &amp; BAKERY</span>
         <span class="ar">الحلويات والمخبوزات</span>
       </div>
 
@@ -500,6 +643,14 @@
           <span class="item-ar">كوكيز كيندر</span>
         </div>
         <span class="price">1.250 KD</span>
+      </div>
+
+      <div class="item">
+        <div class="item-names">
+          <span class="item-en">Kinder Cookie with Ice Cream</span>
+          <span class="item-ar">كوكيز كيندر مع آيس كريم</span>
+        </div>
+        <span class="price">2.000 KD</span>
       </div>
 
       <div class="item">
